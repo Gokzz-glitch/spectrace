@@ -14,6 +14,12 @@ A close-looking supplier PDF may omit a required value or use a different unit. 
 
 **First user:** Estimator or reviewer checking one equipment package against a written specification.
 
+## Where to start
+
+- **Team:** [Roadmap and milestone gates](docs/ROADMAP.md)
+- **Coding agents:** [Repository instructions](AGENTS.md)
+- **Current status:** planning only. The roadmap identifies the first build step and what must be confirmed before coding.
+
 ## Start here
 
 1. [Market research](docs/MARKET-RESEARCH.md)

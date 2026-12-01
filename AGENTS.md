@@ -6,7 +6,7 @@ Review one equipment submittal with traceable evidence on both sides.
 **Audience:** Estimator or reviewer checking one equipment package against a written specification.
 
 ## Current state and authority
-This is a private planning repository; implementation is not authorized by this file. Follow the latest explicit project-owner direction and official event rules. Planning only. A Kaya entry must be original for the event and meet the official deadline and requirements. Do not assume teammates, data access, credential access, or release permission.
+Implementation was authorized by the project owner on 2026-12-01 (M1 slice built; see README). Follow the latest explicit project-owner direction and official event rules. A Kaya entry must be original for the event and meet the official deadline and requirements. Do not assume teammates, data access, credential access, or release permission.
 
 ## Read in this order
 1. [README](README.md) for the problem and navigation.
@@ -22,4 +22,7 @@ This is a private planning repository; implementation is not authorized by this 
 - Do not publish, deploy externally, submit to an organizer, or invite collaborators solely because this plan exists.
 
 ## Current check
-No app build command or runtime suite exists yet. For documentation, verify Markdown links, preserve the README navigation, and keep roadmap status consistent with the evidence.
+- `python -m pytest -q`: unit, extraction, fail-closed and server tests.
+- `python -m spectrace eval`: exits non-zero if any labelled row is a false pass. Paste the table into `docs/eval/latest.md` with `--write`.
+- `docker compose up --build`, then open http://localhost:8000 and check a demo packet.
+- Keep README numbers, `docs/eval/latest.md` and the roadmap status consistent with an actual run. Never report unrun tests as passing.

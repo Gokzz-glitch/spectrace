@@ -1,0 +1,11 @@
+services:
+  spectrace:
+    build: .
+    image: spectrace:0.1.0
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - spectrace-runs:/data/runs
+    restart: unless-stopped
+volumes:
+  spectrace-runs:

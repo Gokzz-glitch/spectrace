@@ -20,11 +20,11 @@
 
 ## Produce only when permitted and applicable
 
-- [ ] Working source, setup steps, and placeholder configuration if needed; no secrets
-- [ ] Rights-cleared or synthetic fixtures and baseline evidence
-- [ ] Executed QA receipt tied to exact revision
+- [x] Working source and setup steps (README; 3-command Docker demo); no configuration or secrets needed
+- [x] Synthetic fixtures and keyword baseline evidence (fixtures/, docs/eval/)
+- [x] Executed QA results (docs/TEST-PLAN.md, docs/eval/latest.md); record the commit hash at release
 - [ ] Slides / PDF built from verified claims
-- [ ] Actual demo video and independently verified playback
+- [ ] Actual demo video (docs/media/demo.mp4 and demo.gif recorded from the real UI); independent playback check pending
 - [ ] Live link if required; verify signed-out access and the core task
 - [ ] Disclosure of tools, prior work, data, and limitations as applicable
 - [ ] Organizer receipt only after authorized submission

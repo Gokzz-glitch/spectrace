@@ -1,0 +1,71 @@
+SpecTrace first run on held-out packets B/C/D, BEFORE any fixes (engine as first written).
+Kept verbatim for honesty: shows the false pass (C/R03) this run caught.
+
+== submittal A unreadable pages []
+R01 model            meets         p.1 “NWC-RT10-460” matches NWC-RT10-460.
+R02 cooling_capacity meets         p.2: 10.0 tons = 35.2 kW ≥ 35.0 kW.
+R03 heating_capacity deviates      p.2: 100 MBH = 29.3 kW < 30.0 kW.
+R04 ieer             meets         p.2: IEER 14.2 ≥ 14.0 IEER.
+R05 airflow          meets         p.2: 4,000 cfm ≥ 4,000 cfm.
+R06 esp              deviates      p.2: 0.6 in. w.c. < 0.80 in. w.c..
+R07 sound            meets         p.2: 64 dBA ≤ 65.0 dBA.
+R08 voltage          meets         p.3: 460 V = 460 V.
+R09 phase            meets         p.3: 3 ph = 3.00 ph.
+R10 frequency        meets         p.3: 60 Hz = 60.0 Hz.
+R11 mca              meets         p.3: 32 A ≤ 40.0 A.
+R12 weight           meets         p.3: 1,280 lb ≤ 1,300 lb.
+R13 height           missing       No overall height found in 3 submittal page(s).
+R14 refrigerant      deviates      p.3 “R-410A” does not match required R-454B.
+R15 ambient_max      deviates      p.3: 46 °C = 115 °F < 115 °F.
+
+== submittal B unreadable pages []
+R01 model            needs_review  p.1 “NWC-RT10-208” differs from basis of design NWC-RT10-460; 'or approved equal' needs engineer review.
+R02 cooling_capacity meets         p.1: 36.0 kW ≥ 35.0 kW.
+R03 heating_capacity meets         p.1: 32 kW ≥ 30.0 kW.
+R04 ieer             missing       No ieer found in 2 submittal page(s).
+R05 airflow          meets         p.1: 1,900 L/s = 4,026 cfm ≥ 4,000 cfm.
+R06 esp              meets         p.1: 250 Pa = 1.00 in. w.c. ≥ 0.80 in. w.c..
+R07 sound            needs_review  Found p.2 “66 dB” but the unit (dB) is not convertible to dBA.
+R08 voltage          meets         p.1: 460V = 460 V.
+R09 phase            meets         p.1: 3Ph = 3.00 ph.
+R10 frequency        meets         p.1: 60Hz = 60.0 Hz.
+R11 mca              meets         p.1: 28 A ≤ 40.0 A.
+R12 weight           needs_review  Only a generic label found (p.2 “590 kg”); spec asks for operating weight.
+R13 height           meets         p.2: 1,480 mm ≤ 1,500 mm.
+R14 refrigerant      meets         p.1 “R-454B” matches R-454B.
+R15 ambient_max      meets         p.2: 52 °C = 126 °F ≥ 115 °F.
+
+== submittal C unreadable pages []
+R01 model            meets         p.1 “NWC-RT10-460” matches NWC-RT10-460.
+R02 cooling_capacity deviates      p.1: 9.5 tons = 33.4 kW < 35.0 kW.
+R03 heating_capacity meets         p.1: 9.5 tons = 33.4 kW ≥ 30.0 kW.
+R04 ieer             deviates      p.1: IEER of 13.4 < 14.0 IEER.
+R05 airflow          meets         p.1: 4,200 CFM ≥ 4,000 cfm.
+R06 esp              missing       No external static pressure found in 2 submittal page(s).
+R07 sound            meets         p.1: 63 dB(A) ≤ 65.0 dBA.
+R08 voltage          meets         p.2: 460 V = 460 V.
+R09 phase            meets         p.2: 3-phase = 3.00 ph.
+R10 frequency        needs_review  Label found on p.2 (“Electrical and dimensional summary”) but no value in a recognised unit.
+R11 mca              deviates      p.2: 44 A > 40.0 A.
+R12 weight           deviates      p.2: 1,350 lbs. > 1,300 lb.
+R13 height           meets         p.2: 58 in = 1,473 mm ≤ 1,500 mm.
+R14 refrigerant      needs_review  Label found on p.1 (“Charged with low-GWP R-454B refrigerant and rated for a maxi”) but no value in a recognised unit.
+R15 ambient_max      meets         p.1: 125 °F ≥ 115 °F.
+
+== submittal D unreadable pages [2]
+R01 model            meets         p.1 “NWC-RT10-460” matches NWC-RT10-460.
+R02 cooling_capacity needs_review  Not found in the text layer; page(s) 2 have no text (scanned). Check manually.
+R03 heating_capacity needs_review  Not found in the text layer; page(s) 2 have no text (scanned). Check manually.
+R04 ieer             needs_review  Not found in the text layer; page(s) 2 have no text (scanned). Check manually.
+R05 airflow          needs_review  Not found in the text layer; page(s) 2 have no text (scanned). Check manually.
+R06 esp              needs_review  Not found in the text layer; page(s) 2 have no text (scanned). Check manually.
+R07 sound            needs_review  Not found in the text layer; page(s) 2 have no text (scanned). Check manually.
+R08 voltage          meets         p.1: 460 V = 460 V.
+R09 phase            meets         p.1: 3 ph = 3.00 ph.
+R10 frequency        meets         p.1: 60 Hz = 60.0 Hz.
+R11 mca              needs_review  Not found in the text layer; page(s) 2 have no text (scanned). Check manually.
+R12 weight           needs_review  Not found in the text layer; page(s) 2 have no text (scanned). Check manually.
+R13 height           needs_review  Not found in the text layer; page(s) 2 have no text (scanned). Check manually.
+R14 refrigerant      meets         p.1 “R-454B” matches R-454B.
+R15 ambient_max      needs_review  Not found in the text layer; page(s) 2 have no text (scanned). Check manually.
+

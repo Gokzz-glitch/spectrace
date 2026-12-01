@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpecTrace</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--fg:#1b2130;--muted:#5d6678;--line:#e1e5ec;--accent:#1f6feb;--accent-fg:#fff;
+--meets-bg:#d3f9d8;--meets:#1b5e20;--dev-bg:#ffe3e3;--dev:#a61e1e;--mis-bg:#fff0d6;--mis:#8a4b00;--rev-bg:#e7e5ff;--rev:#3b2fa0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1218;--panel:#171b23;--fg:#e7eaf0;--muted:#97a0b2;--line:#283040;
+--accent:#4c8dff;--meets-bg:#173b22;--meets:#8ce99a;--dev-bg:#4a1c1c;--dev:#ffa8a8;--mis-bg:#45320f;--mis:#ffd8a8;--rev-bg:#2b2756;--rev:#c5c0ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--panel);border-bottom:1px solid var(--line)}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:0}h1 b{color:var(--accent)}
+.tag{color:var(--muted);margin:2px 0 0;font-size:14px}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:16px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px;font-weight:600}
+select,input[type=file]{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px;max-width:100%}
+button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:8px 14px;background:var(--accent);color:var(--accent-fg);cursor:pointer}
+button.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+button:focus-visible,summary:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.or{color:var(--muted);padding-bottom:8px}
+#status{color:var(--muted);min-height:22px;margin:4px 0 8px}
+#status.err{color:var(--dev)}
+.summary{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.meets{background:var(--meets-bg);color:var(--meets)}.deviates{background:var(--dev-bg);color:var(--dev)}
+.missing{background:var(--mis-bg);color:var(--mis)}.needs_review{background:var(--rev-bg);color:var(--rev)}
+.meta{color:var(--muted);font-size:12px}
+details.row{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:6px 0}
+details.row[open]{border-color:var(--accent)}
+summary{display:grid;grid-template-columns:42px 1.1fr 1fr 1fr 112px 2.3fr;gap:10px;align-items:center;padding:10px 12px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+.hdr{display:grid;grid-template-columns:42px 1.1fr 1fr 1fr 112px 2.3fr;gap:10px;padding:0 13px 4px;color:var(--muted);font-size:12px;font-weight:600}
+.id{color:var(--muted);font-variant-numeric:tabular-nums}.param{font-weight:600}.reason{color:var(--muted);font-size:13px}
+.ev{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:2px 12px 14px}
+.ev h4{margin:0 0 6px;font-size:12px;color:var(--muted)}
+.ev img{width:100%;border:1px solid var(--line);border-radius:6px;background:#fff;display:block}
+.ev p{font-size:13px;margin:6px 0 0}.ev a{color:var(--accent)}
+.empty{color:var(--muted);font-size:13px;border:1px dashed var(--line);border-radius:6px;padding:16px}
+.base{font-size:12px;color:var(--muted)}
+footer{color:var(--muted);font-size:12px;padding:20px 16px 40px;max-width:1180px;margin:0 auto}
+@media (max-width:780px){summary,.hdr{grid-template-columns:34px 1fr 104px}.hdr span:nth-child(n+3):not(:nth-child(5)){display:none}
+.req,.val,.reason{grid-column:2/4}.ev{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1><b>Spec</b>Trace</h1>
+<p class="tag">Checks one equipment submittal against the specification, row by row, with the source line highlighted on both documents.</p>
+</div></header>
+
+<main class="wrap">
+<div class="controls">
+  <div class="card">
+    <label for="demo">Demo pack (synthetic)</label>
+    <select id="demo"></select>
+    <button id="runDemo">Check demo</button>
+  </div>
+  <div class="or">or</div>
+  <form class="card" id="up">
+    <label for="spec">Specification PDF</label><input id="spec" name="spec" type="file" accept="application/pdf">
+    <label for="sub" style="margin-top:8px">Submittal PDF</label><input id="sub" name="submittal" type="file" accept="application/pdf">
+    <div style="margin-top:10px"><button type="submit">Check uploaded PDFs</button></div>
+  </form>
+</div>
+<div id="status" role="status" aria-live="polite">Pick a demo packet or upload two PDFs. Everything runs on this machine.</div>
+<section id="out" hidden>
+  <div class="summary" id="sum"></div>
+  <div class="hdr"><span>ID</span><span>Parameter</span><span>Spec requires</span><span>Submittal (spec unit)</span><span>Verdict</span><span>Why</span></div>
+  <div id="rows"></div>
+</section>
+</main>
+<footer>Decision support only. SpecTrace never approves equipment or certifies compliance; missing, unreadable or ambiguous evidence is sent to a person, never marked as meets.</footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const LABEL = {meets:"Meets", deviates:"Deviates", missing:"Missing", needs_review:"Needs review"};
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let current = null;
+
+fetch("/api/demo").then(r => r.json()).then(d => {
+  const sel = $("#demo");
+  for (const [k, v] of Object.entries(d.packets)) {
+    const o = document.createElement("option"); o.value = k; o.textContent = `Packet ${k}: ${v}`; sel.appendChild(o);
+  }
+  if (!sel.options.length) { sel.disabled = true; $("#runDemo").disabled = true; }
+});
+
+function status(msg, err) { const s = $("#status"); s.textContent = msg; s.className = err ? "err" : ""; }
+
+async function run(promise) {
+  status("Checking…");
+  try {
+    const r = await promise; const d = await r.json();
+    if (!r.ok) throw new Error(d.error || r.statusText);
+    render(d);
+  } catch (e) { status("Could not check: " + e.message, true); }
+}
+
+$("#runDemo").onclick = () => run(fetch("/api/check?demo=" + encodeURIComponent($("#demo").value), {method: "POST"}));
+$("#up").onsubmit = ev => {
+  ev.preventDefault();
+  if (!$("#spec").files[0] || !$("#sub").files[0]) return status("Choose both a specification PDF and a submittal PDF.", true);
+  run(fetch("/api/check", {method: "POST", body: new FormData($("#up"))}));
+};
+
+function evImg(doc, page, bbox, alt) {
+  const q = `doc=${doc}&page=${page}&bbox=${bbox.join(",")}`;
+  return `<img loading="lazy" alt="${esc(alt)}" src="/api/runs/${current.run_id}/evidence?${q}">`;
+}
+
+function render(d) {
+  current = d;
+  const c = d.counts;
+  $("#sum").innerHTML =
+    `<span class="badge deviates">${c.deviates} deviates</span><span class="badge missing">${c.missing} missing</span>` +
+    `<span class="badge needs_review">${c.needs_review} needs review</span><span class="badge meets">${c.meets} meets</span>` +
+    `<span class="meta">${esc(d.spec.name)} vs ${esc(d.submittal.name)} · ${d.elapsed_ms} ms · model: ${esc(d.model)} · cost $${d.cost_usd.toFixed(2)} · run ${d.run_id}</span>` +
+    `<a class="meta" href="/api/runs/${d.run_id}/report.csv">CSV</a> <a class="meta" href="/api/runs/${d.run_id}/report.html">HTML report</a>`;
+  $("#rows").innerHTML = d.findings.map(f => {
+    const subs = f.submittal.slice(0, 2).map(s =>
+      `<div><h4>Submittal · page ${s.page}</h4>${evImg("submittal", s.page, s.bbox, "submittal page " + s.page)}
+       <p>“${esc(s.verbatim)}” · <a href="/api/runs/${d.run_id}/pdf/submittal#page=${s.page}" target="_blank" rel="noopener">open page ${s.page}</a></p></div>`).join("");
+    return `<details class="row" data-v="${f.verdict}">
+      <summary><span class="id">${esc(f.id)}</span><span class="param">${esc(f.parameter)}</span>
+      <span class="req">${esc(f.requirement)}</span><span class="val">${esc(f.converted || (f.submittal[0] && f.submittal[0].value_raw) || "—")}</span>
+      <span><span class="badge ${f.verdict}">${LABEL[f.verdict]}</span></span>
+      <span class="reason">${esc(f.reason)} <span class="base">Keyword check would say: ${esc(f.baseline)}.</span></span></summary>
+      <div class="ev">
+        <div><h4>Specification · page ${f.spec.page}</h4>${evImg("spec", f.spec.page, f.spec.bbox, "spec page " + f.spec.page)}
+        <p>“${esc(f.spec.verbatim)}” · <a href="/api/runs/${d.run_id}/pdf/spec#page=${f.spec.page}" target="_blank" rel="noopener">open page ${f.spec.page}</a></p></div>
+        ${subs || `<div><h4>Submittal</h4><div class="empty">No usable evidence in the submittal text layer.${d.submittal.unreadable_pages.length ? " Page(s) " + d.submittal.unreadable_pages.join(", ") + " are scans with no text: check them by eye." : ""}</div></div>`}
+      </div></details>`;
+  }).join("");
+  $("#out").hidden = false;
+  status(`${d.findings.length} requirements checked. Open a row to see both source lines.`);
+  const first = document.querySelector('details.row[data-v="deviates"], details.row[data-v="missing"], details.row[data-v="needs_review"]');
+  if (first) first.open = true;
+}
+</script>
+</body>
+</html>

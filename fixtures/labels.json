@@ -1,0 +1,408 @@
+{
+ "_about": "Hand labels by the SpecTrace author (not an independent reviewer). truth = what a careful human reviewer should conclude from the document, including the scanned page; page = submittal page holding the evidence (null if absent). B model/sound/weight are labelled needs_review because the document itself is ambiguous (approved-equal, unweighted dB, generic weight). Splits: dev = used while building; heldout-1 = first seen after the engine was written, then used to fix bugs (see docs/eval/first-run-before-fixes.txt); heldout-2 = labelled before its first run.",
+ "spec": "spec_rtu.pdf",
+ "packets": {
+  "A": {
+   "file": "submittal_A.pdf",
+   "split": "dev",
+   "layout": "label/value list",
+   "rows": {
+    "model": {
+     "truth": "meets",
+     "page": 1
+    },
+    "cooling_capacity": {
+     "truth": "meets",
+     "page": 2
+    },
+    "heating_capacity": {
+     "truth": "deviates",
+     "page": 2
+    },
+    "ieer": {
+     "truth": "meets",
+     "page": 2
+    },
+    "airflow": {
+     "truth": "meets",
+     "page": 2
+    },
+    "esp": {
+     "truth": "deviates",
+     "page": 2
+    },
+    "sound": {
+     "truth": "meets",
+     "page": 2
+    },
+    "voltage": {
+     "truth": "meets",
+     "page": 3
+    },
+    "phase": {
+     "truth": "meets",
+     "page": 3
+    },
+    "frequency": {
+     "truth": "meets",
+     "page": 3
+    },
+    "mca": {
+     "truth": "meets",
+     "page": 3
+    },
+    "weight": {
+     "truth": "meets",
+     "page": 3
+    },
+    "height": {
+     "truth": "missing",
+     "page": null
+    },
+    "refrigerant": {
+     "truth": "deviates",
+     "page": 3
+    },
+    "ambient_max": {
+     "truth": "deviates",
+     "page": 3
+    }
+   }
+  },
+  "B": {
+   "file": "submittal_B.pdf",
+   "split": "heldout-1",
+   "layout": "gridded tables, SI units",
+   "rows": {
+    "model": {
+     "truth": "needs_review",
+     "page": 1
+    },
+    "cooling_capacity": {
+     "truth": "meets",
+     "page": 1
+    },
+    "heating_capacity": {
+     "truth": "meets",
+     "page": 1
+    },
+    "ieer": {
+     "truth": "missing",
+     "page": null
+    },
+    "airflow": {
+     "truth": "meets",
+     "page": 1
+    },
+    "esp": {
+     "truth": "meets",
+     "page": 1
+    },
+    "sound": {
+     "truth": "needs_review",
+     "page": 2
+    },
+    "voltage": {
+     "truth": "meets",
+     "page": 1
+    },
+    "phase": {
+     "truth": "meets",
+     "page": 1
+    },
+    "frequency": {
+     "truth": "meets",
+     "page": 1
+    },
+    "mca": {
+     "truth": "meets",
+     "page": 1
+    },
+    "weight": {
+     "truth": "needs_review",
+     "page": 2
+    },
+    "height": {
+     "truth": "meets",
+     "page": 2
+    },
+    "refrigerant": {
+     "truth": "meets",
+     "page": 1
+    },
+    "ambient_max": {
+     "truth": "meets",
+     "page": 2
+    }
+   }
+  },
+  "C": {
+   "file": "submittal_C.pdf",
+   "split": "heldout-1",
+   "layout": "brochure prose, imperial",
+   "rows": {
+    "model": {
+     "truth": "meets",
+     "page": 1
+    },
+    "cooling_capacity": {
+     "truth": "deviates",
+     "page": 1
+    },
+    "heating_capacity": {
+     "truth": "meets",
+     "page": 1
+    },
+    "ieer": {
+     "truth": "deviates",
+     "page": 1
+    },
+    "airflow": {
+     "truth": "meets",
+     "page": 1
+    },
+    "esp": {
+     "truth": "missing",
+     "page": null
+    },
+    "sound": {
+     "truth": "meets",
+     "page": 1
+    },
+    "voltage": {
+     "truth": "meets",
+     "page": 2
+    },
+    "phase": {
+     "truth": "meets",
+     "page": 2
+    },
+    "frequency": {
+     "truth": "meets",
+     "page": 2
+    },
+    "mca": {
+     "truth": "deviates",
+     "page": 2
+    },
+    "weight": {
+     "truth": "deviates",
+     "page": 2
+    },
+    "height": {
+     "truth": "meets",
+     "page": 2
+    },
+    "refrigerant": {
+     "truth": "meets",
+     "page": 1
+    },
+    "ambient_max": {
+     "truth": "meets",
+     "page": 1
+    }
+   }
+  },
+  "D": {
+   "file": "submittal_D.pdf",
+   "split": "heldout-1",
+   "layout": "page 2 scanned image",
+   "rows": {
+    "model": {
+     "truth": "meets",
+     "page": 1
+    },
+    "cooling_capacity": {
+     "truth": "meets",
+     "page": 2
+    },
+    "heating_capacity": {
+     "truth": "meets",
+     "page": 2
+    },
+    "ieer": {
+     "truth": "meets",
+     "page": 2
+    },
+    "airflow": {
+     "truth": "meets",
+     "page": 2
+    },
+    "esp": {
+     "truth": "meets",
+     "page": 2
+    },
+    "sound": {
+     "truth": "meets",
+     "page": 2
+    },
+    "voltage": {
+     "truth": "meets",
+     "page": 1
+    },
+    "phase": {
+     "truth": "meets",
+     "page": 1
+    },
+    "frequency": {
+     "truth": "meets",
+     "page": 1
+    },
+    "mca": {
+     "truth": "meets",
+     "page": 2
+    },
+    "weight": {
+     "truth": "meets",
+     "page": 2
+    },
+    "height": {
+     "truth": "meets",
+     "page": 2
+    },
+    "refrigerant": {
+     "truth": "meets",
+     "page": 1
+    },
+    "ambient_max": {
+     "truth": "meets",
+     "page": 2
+    }
+   }
+  },
+  "E": {
+   "file": "submittal_E.pdf",
+   "split": "heldout-2",
+   "layout": "two text columns, Label: value",
+   "rows": {
+    "model": {
+     "truth": "meets",
+     "page": 1
+    },
+    "cooling_capacity": {
+     "truth": "meets",
+     "page": 1
+    },
+    "heating_capacity": {
+     "truth": "deviates",
+     "page": 1
+    },
+    "ieer": {
+     "truth": "meets",
+     "page": 1
+    },
+    "airflow": {
+     "truth": "meets",
+     "page": 1
+    },
+    "esp": {
+     "truth": "meets",
+     "page": 1
+    },
+    "sound": {
+     "truth": "deviates",
+     "page": 1
+    },
+    "voltage": {
+     "truth": "deviates",
+     "page": 1
+    },
+    "phase": {
+     "truth": "meets",
+     "page": 1
+    },
+    "frequency": {
+     "truth": "meets",
+     "page": 1
+    },
+    "mca": {
+     "truth": "meets",
+     "page": 1
+    },
+    "weight": {
+     "truth": "deviates",
+     "page": 1
+    },
+    "height": {
+     "truth": "deviates",
+     "page": 1
+    },
+    "refrigerant": {
+     "truth": "meets",
+     "page": 1
+    },
+    "ambient_max": {
+     "truth": "meets",
+     "page": 1
+    }
+   }
+  },
+  "F": {
+   "file": "submittal_F.pdf",
+   "split": "heldout-2",
+   "layout": "multi-model selection table (submitted = column 2)",
+   "rows": {
+    "model": {
+     "truth": "meets",
+     "page": 1
+    },
+    "cooling_capacity": {
+     "truth": "meets",
+     "page": 1
+    },
+    "heating_capacity": {
+     "truth": "meets",
+     "page": 1
+    },
+    "ieer": {
+     "truth": "meets",
+     "page": 1
+    },
+    "airflow": {
+     "truth": "meets",
+     "page": 1
+    },
+    "esp": {
+     "truth": "meets",
+     "page": 1
+    },
+    "sound": {
+     "truth": "deviates",
+     "page": 1
+    },
+    "voltage": {
+     "truth": "meets",
+     "page": 1
+    },
+    "phase": {
+     "truth": "meets",
+     "page": 1
+    },
+    "frequency": {
+     "truth": "meets",
+     "page": 1
+    },
+    "mca": {
+     "truth": "deviates",
+     "page": 1
+    },
+    "weight": {
+     "truth": "meets",
+     "page": 1
+    },
+    "height": {
+     "truth": "meets",
+     "page": 1
+    },
+    "refrigerant": {
+     "truth": "meets",
+     "page": 1
+    },
+    "ambient_max": {
+     "truth": "meets",
+     "page": 1
+    }
+   }
+  }
+ }
+}

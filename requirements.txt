@@ -1,0 +1,4 @@
+# runtime (all permissive licences; no network or API keys needed)
+pdfplumber==0.11.10
+# fixture generation only
+reportlab==5.0.1
